@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Blog {
+  id         Int      @id @default(autoincrement())
+  title      String
+  slug       String   @unique
+  excerpt    String?
+  contentUrl String?
+  imageUrl   String?
+  published  Boolean  @default(false)
+  publishAt  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("blogs")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+
+  title       String
+  slug        String   @unique
+  imageUrl    String?
+
+  client          String?
+  year            Int?
+  type            String?
+  clientLocation  String?
+  link            String?
+  category        String?
+
+  devices String[] @default([])
+
+  projectDetails         String?
+  projectDetailsImageUrl String?
+
+  ourResponsibility         String?
+  ourResponsibilityImageUrl String?
+
+  responsibilities String[] @default([])
+
+  technologies Json?
+
+  galleryImageUrl  String?
+  galleryImageUrls String[] @default([])
+
+  published Boolean @default(true)
+  featured  Boolean @default(false)
+  position  Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model TechnologyIcons {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  iconUrl   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("technologiesicons")
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contact_messages")
+}
+
+model PageView {
+  path  String
+  day   DateTime @db.Date
+  count Int      @default(0)
+
+  @@id([path, day])
+  @@map("page_views")
+}
